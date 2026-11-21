@@ -170,7 +170,7 @@ fun SettingsScreen(padding: PaddingValues) {
     }
 }
 
-const val REPO_URL = "https://github.com/FORMAT-Hyun/TubeGet"
+const val REPO_URL = "https://github.com/FORMAT-Hyun/TubeGet-Mobile"
 
 @Composable
 private fun segColors() = SegmentedButtonDefaults.colors(

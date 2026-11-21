@@ -1,145 +1,91 @@
-# TubeGet
+# TubeGet Mobile
 
 **English** | [한국어](README.ko.md)
 
-**A desktop YouTube downloader (GUI) powered by yt-dlp**
+**A phone-friendly YouTube downloader for Android, powered by yt-dlp**
 
-Paste a link, pick the quality and format, and TubeGet downloads it.
-The downloading is done by [yt-dlp](https://github.com/yt-dlp/yt-dlp); TubeGet is the friendly window on top of it.
-
-## Features
-
-- **Video**: Best quality down to 4K, 1440p, 1080p or 720p, with an estimated file size for each. MP4, MKV and WebM.
-- **Audio only**: MP3, M4A, Opus, FLAC, WAV, or the original stream as is
-- **Playlists**: Tick items in the list or select a range (`1-10, 15, 20-`). Creating a folder and numbering files are optional.
-- **Subtitles / dubbing**: Choose from the subtitles each video actually has (uploaded, auto-generated or auto-translated) and from its dubbed audio tracks (other-language audio, YouTube auto-dubbing, etc.).
-  - Save subtitles embedded in the video, as a separate `.srt` file, or both.
-  - Videos without audio in the chosen language fall back to the original audio.
-- **Tags**: Set or turn off title, artist, album, year and cover for audio (MP3, M4A) and video (MP4, MKV), per video.
-  - Titles like "AJR - Way Less Sad (Official Video)" are pre-filled as artist `AJR` and title `Way Less Sad`. You can edit them.
-  - Turn tags off to save a clean file with no tags or cover.
-  - Playlists are cleaned up automatically for each video.
-- **Editing-friendly (H.264)**: Prefers a codec that opens well in video editors and older devices.
-- **Download queue**: Several downloads at once, cancel and resume, a clear reason when something fails, and a log viewer.
-  - One progress bar per item, even when video and audio are downloaded separately.
-  - Waiting downloads are restored and resumed after a restart.
-  - Files that already exist are marked "skipped", with an [Overwrite] button.
-  - Removing an item from the list also cleans up its partial files (`.part`, etc.).
-- **Instant download**: With the toolbar switch on, clicking [Paste link] starts downloading right away with the current settings. Playlists open a selection window.
-- **History**: Open downloaded files or their folder, or download again
-- **Automatic tool setup**: On first run, install yt-dlp, ffmpeg and Deno with one click. yt-dlp updates are checked once a day.
-- **Languages**: English and Korean. Choose under [Settings → Language], or leave it on "Auto" to follow the system language. Takes effect after a restart.
-- **Also**: Dark theme, drag and drop links onto the window, a notification when downloads finish, single-instance app, and an About window (F1) with "Copy info" for bug reports
+Share a video from the YouTube app to TubeGet, pick the quality and format, and it downloads on the phone itself. No PC needed.
+This is the Android version of [TubeGet](https://github.com/FORMAT-Hyun/TubeGet) (Windows).
 
 ## Installing
 
-**Download the latest version from [Releases](https://github.com/FORMAT-Hyun/TubeGet/releases/latest).** Nothing else (such as Python) is needed.
+**Download the latest APK from [Releases](https://github.com/FORMAT-Hyun/TubeGet-Mobile/releases/latest).** Android 7.0 or later.
 
-| File | For | Description |
-|---|---|---|
-| `TubeGet-<version>-Setup-win64.exe` | Windows 10/11 | **Installer (recommended)**. Installs like any program; open it from the Start menu. |
-| `TubeGet-<version>-Portable-win64.zip` | Windows 10/11 | **Portable**. No installation: extract to a new folder and run `TubeGet.exe`. |
-| `TubeGet-<version>-Android-arm64.apk` | Android 7.0+ | **Phone app**. The right choice for almost every phone. |
-| `TubeGet-<version>-Android-armv7.apk` | Android 7.0+ | Only for very old 32-bit phones. |
+| File | For |
+|---|---|
+| `TubeGet-<version>-Android-arm64.apk` | **Almost every phone** (64-bit) |
+| `TubeGet-<version>-Android-armv7.apk` | Only very old 32-bit phones |
 
-### Windows
-
-1. Run the installer. Choose "Install for me only" to install without admin rights.
-   - The files are not code-signed, so SmartScreen may warn you. Click **More info → Run anyway**.
-2. The **[Tool status]** window opens on first launch. Click **[Install missing tools]** to download yt-dlp, ffmpeg and Deno automatically (about 200 MB, only once).
-
-- To update, just run the new installer. Settings, history and installed tools live in `%APPDATA%\TubeGet`, so they are kept.
-- Uninstall from [Settings → Apps → Installed apps]. The uninstaller asks whether to remove settings and tools too.
-
-### Android (phone)
-
-A phone-friendly app that downloads on the phone itself; no PC needed.
-
-1. Download the APK on your phone, open it, and allow "Install unknown apps" for your browser or file manager when asked.
-2. In the YouTube app, tap **Share → TubeGet**, or copy a link and tap **[Paste link]**.
-3. On the video card, pick video/audio, quality (bitrate for audio), format, save location, subtitles/dubbing and tags, then tap **[Download]**. With **Instant download** on, it starts right away.
-
-- Files are saved to `Download/TubeGet` and show up in your gallery and music apps.
-- yt-dlp, Python and FFmpeg are included in the app. yt-dlp updates itself once a day.
-- Downloads keep going with the screen off; progress is shown in a notification.
-- To update, install the new APK over the old one (no need to uninstall).
+1. Download the APK on your phone and open it.
+2. Allow "Install unknown apps" for your browser or file manager when asked.
+3. To update, install the new APK over the old one (no need to uninstall).
 
 ## Usage
 
-1. Copy a YouTube link and click the red **[Paste link]** button at the top. Press Ctrl+L to type a link, or drag one onto the window.
-2. In the toolbar, choose the download type (video/audio), quality (bitrate for audio), format, save location, subtitles/dubbing and tags.
-3. A video card (thumbnail, info, estimated size) appears at the top of the list. Click **[Download]** on the card. You can load several links and set options per card.
+1. In the YouTube app, tap **Share → TubeGet**, or copy a link and tap the red **[Paste link]** button.
+2. On the video card, choose:
+   - **Video / Audio**
+   - **Quality** (or **bitrate** for audio), with estimated sizes
+   - **Format**: MP4, MKV, WebM / MP3, M4A, Opus, FLAC
+   - **Save to**: `Download/TubeGet` (default), `Download`, `Documents/TubeGet` or another folder in Download
+   - **Subs/Dub**: the video's own subtitles (embed or `.srt`) and other-language audio tracks
+   - **Tags**: title, artist, album, year and cover, pre-filled from the title ("Artist - Song"), or off for a clean file
+3. Tap **[Download]**. With **Instant download** on, it starts as soon as the link is loaded.
 
-With [Instant] on, steps 2 and 3 are skipped.
+- Downloads keep going with the screen off; progress is shown in a notification.
+- Finished files appear in your gallery and music apps. Tap one to open it, or share it.
+- Playlists: pick the videos you want; they can be put in their own folder.
+- yt-dlp, Python and FFmpeg are included. yt-dlp updates itself once a day (or from Settings).
+- Korean and English, following the system language or chosen in Settings.
 
 ### Troubleshooting
 
 | Problem | Solution |
 |---|---|
-| "Bot check" error | If you use a VPN (Cloudflare WARP, etc.), turn it off and try again. If that doesn't help, choose Firefox under [Settings → Browser cookies] |
-| "Age-restricted" or "members-only" errors | Under [Settings → Browser cookies], choose Firefox logged in to YouTube. Recent Chrome, Edge and Whale on Windows encrypt their cookies, so they usually can't be read |
-| 403 errors, downloads suddenly stop working | YouTube has often changed. [Tool status] → [Update yt-dlp] |
-| Only up to 360p is available | Often happens when Deno is missing. Install it from [Tool status] |
-| The video won't open in an editor | Turn on **Prefer editing-friendly (H.264)** in Settings and download again |
-| Resume a canceled download | Click **[Retry]** in the list; it resumes where it stopped |
-| Quality list or sizes look wrong | Check `last_info.json` and `last_error.txt` in [Tool status] → [Diagnostics folder] |
+| "Bot check" error | Turn off any VPN (Cloudflare WARP, etc.), or switch between Wi-Fi and mobile data |
+| 403 errors, downloads suddenly stop working | YouTube has often changed. Settings → **Update yt-dlp** |
+| A video won't play in the gallery | Turn on **Phone-friendly video (H.264)** in Settings and download again |
+| A download failed | Tap it to see the reason, then **Retry** or **Copy log** |
 
-## File locations
+## Building
 
-| What | Windows | macOS | Linux |
-|---|---|---|---|
-| Settings, history, installed tools (`bin`) | `%APPDATA%\TubeGet` | `~/Library/Application Support/TubeGet` | `~/.config/tubeget` |
-| Default save location | `Downloads\TubeGet` | same | same |
+```
+./gradlew assembleRelease
+```
+
+Needs Android SDK 35 and JDK 17 or later. One APK is built per CPU type (`arm64-v8a`, `armeabi-v7a`, `x86_64`).
+For a signed release build, create `keystore.properties` next to `settings.gradle.kts`:
+
+```
+storeFile=/path/to/release.jks
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
+Without it, release builds are signed with the debug key.
 
 ## Project structure
 
 ```
-main.py                    Entry point
-installer/TubeGet.iss      Installer script (Inno Setup)
-build_installer.bat        Builds the exe and the installer in one go
-android/                   Android app (Kotlin + Jetpack Compose, youtubedl-android)
-tubegetapp/
-  config.py                Settings (JSON)
-  i18n.py                  Translation: tr("Korean source") → current language
-  locales/en.py            English translations
-  paths.py / utils.py      Paths, formatting, file name cleanup
-  core/
-    deps.py                Finds yt-dlp / ffmpeg / JS runtime, checks versions
-    installer.py           Automatic tool install, yt-dlp -U updates (background)
-    options.py             Download options → yt-dlp command-line arguments
-    progress.py            Parses yt-dlp output
-    runner.py              One download = one yt-dlp process (QProcess)
-    fetcher.py             Video / playlist info (yt-dlp -J --flat-playlist)
-    metadata.py            Parses the JSON (qualities, estimated sizes, playlist items)
-    queue.py               Queue with a concurrency limit
-    errors.py              yt-dlp errors → readable messages
-    tags.py                Tag guessing (splitting "Artist - Song", removing labels)
-    history.py             Download history
-  ui/                      PySide6 user interface
-tests/
-  test_core.py             Unit tests (pytest)
-  test_i18n.py             Checks for missing translations and placeholder mismatches
-  integration_local.py     Real yt-dlp download flow against a local server
-  fake_youtube.py          A yt-dlp stand-in that mimics YouTube responses
-  gui_smoke.py, gui_scenario.py, tag_scenario.py, ui_scenario.py   UI flow tests
+app/src/main/java/io/github/formathyun/tubeget/
+  MainActivity.kt        Screens, share intent, permissions
+  MainViewModel.kt       Loading links, the video card, instant download
+  Engine.kt              yt-dlp / FFmpeg setup and updates (youtubedl-android)
+  Downloads.kt           Download queue, saving the list
+  DownloadService.kt     Foreground service and notifications
+  Options.kt             Download options → yt-dlp arguments (same rules as the PC app)
+  Models.kt              Parsing video / playlist info
+  Tags.kt                Tag guessing ("Artist - Song")
+  Errors.kt              yt-dlp errors → readable messages
+  Settings.kt            Saved choices
+  ui/                    Jetpack Compose screens
+app/src/main/res/values(-ko)/strings.xml   English / Korean text
+app/src/test/            Unit tests (./gradlew test)
 ```
-
-yt-dlp is **called as a separate executable** rather than bundled as a library. YouTube changes often, and this way `yt-dlp -U` is enough to keep up without rebuilding the app.
-
-## Adding a translation
-
-UI text is wrapped in `tr("Korean text")`, using the Korean source as the key (`tubegetapp/i18n.py`).
-
-1. Copy `tubegetapp/locales/en.py` to a new file such as `ja.py` and translate the values (right-hand side) of `STRINGS`. Keep placeholders like `{name}` as they are.
-2. Add `"ja": "日本語"` to `LANGUAGES` in `tubegetapp/i18n.py`, and load the new file in `_load()`.
-3. Run `python -m pytest tests/test_i18n.py` to check for missing translations and placeholder errors.
-
-Text without a translation falls back to the Korean source. During development you can force a language with the environment variable `TUBEGET_LANG=en`.
 
 ## License
 
-TubeGet's code is released under the [MIT License](LICENSE). You are free to use, modify and share it.
-
-- Bundled or used tools (yt-dlp, FFmpeg, PySide6, youtubedl-android, etc.) keep their own licenses; see [NOTICE.md](NOTICE.md).
-- The Android APK includes youtubedl-android (GPL-3.0), so the distributed APK as a whole is subject to the GPL-3.0.
-- Only download content you have the right to save. You are responsible for how you use TubeGet.
+TubeGet Mobile's code is released under the [MIT License](LICENSE).
+The APK includes [youtubedl-android](https://github.com/yausername/youtubedl-android) (GPL-3.0), so the distributed APK as a whole is subject to the GPL-3.0. See [NOTICE.md](NOTICE.md).
+Only download content you have the right to save.

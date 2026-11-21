@@ -1,7 +1,11 @@
-.venv/
-__pycache__/
-*.pyc
+.gradle/
 build/
-dist/
-*.spec
-bin/
+app/build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+.idea/
+*.iml
+.kotlin/
+captures/
