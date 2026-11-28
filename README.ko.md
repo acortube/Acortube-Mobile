@@ -5,11 +5,11 @@
 **yt-dlp 기반 안드로이드 유튜브 다운로더 (휴대폰 화면 전용)**
 
 유튜브 앱에서 영상을 Acortube으로 공유하고 화질과 포맷을 고르면 휴대폰에서 바로 받아요. PC가 필요 없어요.
-[Acortube](https://github.com/FORMAT-Hyun/Acortube) (Windows)의 안드로이드 버전이에요.
+[Acortube](https://github.com/acortube/Acortube) (Windows)의 안드로이드 버전이에요.
 
 ## 설치하기
 
-**[Releases](https://github.com/FORMAT-Hyun/Acortube-Mobile/releases/latest)에서 최신 APK를 받으세요.** 안드로이드 7.0 이상이에요.
+**[Releases](https://github.com/acortube/Acortube-Mobile/releases/latest)에서 최신 APK를 받으세요.** 안드로이드 7.0 이상이에요.
 
 | 파일 | 어디에 |
 |---|---|

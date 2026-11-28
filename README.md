@@ -5,11 +5,11 @@
 **A phone-friendly YouTube downloader for Android, powered by yt-dlp**
 
 Share a video from the YouTube app to Acortube, pick the quality and format, and it downloads on the phone itself. No PC needed.
-This is the Android version of [Acortube](https://github.com/FORMAT-Hyun/Acortube) (Windows).
+This is the Android version of [Acortube](https://github.com/acortube/Acortube) (Windows).
 
 ## Installing
 
-**Download the latest APK from [Releases](https://github.com/FORMAT-Hyun/Acortube-Mobile/releases/latest).** Android 7.0 or later.
+**Download the latest APK from [Releases](https://github.com/acortube/Acortube-Mobile/releases/latest).** Android 7.0 or later.
 
 | File | For |
 |---|---|

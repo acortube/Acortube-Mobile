@@ -170,7 +170,7 @@ fun SettingsScreen(padding: PaddingValues) {
     }
 }
 
-const val REPO_URL = "https://github.com/FORMAT-Hyun/Acortube-Mobile"
+const val REPO_URL = "https://github.com/acortube/Acortube-Mobile"
 
 @Composable
 private fun segColors() = SegmentedButtonDefaults.colors(
