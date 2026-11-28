@@ -1,4 +1,4 @@
-package io.github.formathyun.tubeget
+package io.github.formathyun.acortube
 
 import android.Manifest
 import android.content.Intent
@@ -43,11 +43,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import io.github.formathyun.tubeget.ui.HistoryScreen
-import io.github.formathyun.tubeget.ui.HomeScreen
-import io.github.formathyun.tubeget.ui.SettingsScreen
-import io.github.formathyun.tubeget.ui.TG
-import io.github.formathyun.tubeget.ui.AcortubeTheme
+import io.github.formathyun.acortube.ui.HistoryScreen
+import io.github.formathyun.acortube.ui.HomeScreen
+import io.github.formathyun.acortube.ui.SettingsScreen
+import io.github.formathyun.acortube.ui.TG
+import io.github.formathyun.acortube.ui.AcortubeTheme
 
 class MainActivity : AppCompatActivity() {
     private val vm: MainViewModel by viewModels()

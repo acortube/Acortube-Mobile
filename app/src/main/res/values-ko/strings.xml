@@ -152,6 +152,9 @@
     <string name="save_dir_note">안드로이드는 앱이 Download, Documents 폴더에만 저장할 수 있어요.</string>
     <string name="card_options_note">저장 위치, 자막/더빙, 태그는 받기 탭의 영상 카드에서 골라요.</string>
     <string name="summary_no_tags">태그 끔</string>
+    <string name="old_app_title">이전 버전 앱이 아직 설치돼 있어요</string>
+    <string name="old_app_body">0.1.9부터 앱의 패키지 이름이 바뀌어서 예전 앱(TubeGet / Acortube 0.1.8까지)이 따로 남아 있어요. 하나만 남도록 예전 앱을 지워 주세요. 받은 파일은 지워지지 않아요.</string>
+    <string name="old_app_remove">예전 앱 지우기</string>
     <string name="audio_quality">음질</string>
     <string name="audio_quality_best">최고 (VBR)</string>
     <string name="audio_quality_lossless">FLAC은 무손실이라 음질을 고르지 않아요.</string>

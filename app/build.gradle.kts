@@ -19,15 +19,15 @@ val signingProps = Properties().apply {
 val ytdlpAndroid = "0.18.1"
 
 android {
-    namespace = "io.github.formathyun.tubeget"
+    namespace = "io.github.formathyun.acortube"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "io.github.formathyun.tubeget"
+        applicationId = "io.github.formathyun.acortube"
         minSdk = 24
         targetSdk = 35
-        versionCode = 108
-        versionName = "0.1.8"
+        versionCode = 200
+        versionName = "0.2.0"
     }
 
     signingConfigs {

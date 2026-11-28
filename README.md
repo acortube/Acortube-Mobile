@@ -68,7 +68,7 @@ Without it, release builds are signed with the debug key.
 ## Project structure
 
 ```
-app/src/main/java/io/github/formathyun/tubeget/
+app/src/main/java/io/github/formathyun/acortube/
   MainActivity.kt        Screens, share intent, permissions
   MainViewModel.kt       Loading links, the video card, instant download
   Engine.kt              yt-dlp / FFmpeg setup and updates (youtubedl-android)

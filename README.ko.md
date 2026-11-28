@@ -68,7 +68,7 @@ keyPassword=...
 ## 구조
 
 ```
-app/src/main/java/io/github/formathyun/tubeget/
+app/src/main/java/io/github/formathyun/acortube/
   MainActivity.kt        화면, 공유로 받은 링크, 권한
   MainViewModel.kt       링크 불러오기, 영상 카드, 바로 받기
   Engine.kt              yt-dlp / FFmpeg 준비와 업데이트 (youtubedl-android)

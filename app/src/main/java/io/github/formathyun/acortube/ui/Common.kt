@@ -1,4 +1,4 @@
-package io.github.formathyun.tubeget.ui
+package io.github.formathyun.acortube.ui
 
 import android.content.Context
 import androidx.compose.foundation.background
@@ -16,12 +16,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import io.github.formathyun.tubeget.DownloadItem
-import io.github.formathyun.tubeget.DownloadOptions
-import io.github.formathyun.tubeget.R
-import io.github.formathyun.tubeget.Status
-import io.github.formathyun.tubeget.formatBytes
-import io.github.formathyun.tubeget.heightLabel
+import io.github.formathyun.acortube.DownloadItem
+import io.github.formathyun.acortube.DownloadOptions
+import io.github.formathyun.acortube.R
+import io.github.formathyun.acortube.Status
+import io.github.formathyun.acortube.formatBytes
+import io.github.formathyun.acortube.heightLabel
 
 @Composable
 fun Thumb(url: String?, modifier: Modifier = Modifier, badge: String? = null, corner: Int = 10) {
@@ -57,7 +57,7 @@ fun Thumb(url: String?, modifier: Modifier = Modifier, badge: String? = null, co
 fun optionSummary(context: Context, o: DownloadOptions): String {
     val base = if (o.mode == "audio") {
         context.getString(R.string.summary_audio, o.audioFormat.uppercase()) +
-            if (o.audioFormat in io.github.formathyun.tubeget.LOSSY_AUDIO && o.audioQuality != "0") " · " + o.audioQuality.removeSuffix("K") + "k" else ""
+            if (o.audioFormat in io.github.formathyun.acortube.LOSSY_AUDIO && o.audioQuality != "0") " · " + o.audioQuality.removeSuffix("K") + "k" else ""
     } else {
         val q = if (o.maxHeight > 0) heightLabel(o.maxHeight).substringBefore(' ') else context.getString(R.string.best)
         context.getString(R.string.summary_video, q, o.container.uppercase())

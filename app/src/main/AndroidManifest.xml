@@ -8,6 +8,12 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 예전 패키지(TubeGet 시절)의 앱이 남아 있으면 지우기 화면을 열 수 있게 -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <queries>
+        <package android:name="io.github.formathyun.tubeget" />
+    </queries>
     <!-- Android 10 이하에서 다운로드 폴더에 쓰기 -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"

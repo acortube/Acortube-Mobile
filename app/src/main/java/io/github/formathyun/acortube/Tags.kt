@@ -1,4 +1,4 @@
-package io.github.formathyun.tubeget
+package io.github.formathyun.acortube
 
 /** 태그(제목·아티스트·앨범·연도) 추측과 yt-dlp 인자 (PC 판 core/tags.py 와 같은 규칙). */
 object Tags {

@@ -154,6 +154,9 @@
     <string name="save_dir_note">Android only lets apps save into Download or Documents.</string>
     <string name="card_options_note">Save location, subtitles/dubbing and tags are chosen on the video card in the Download tab.</string>
     <string name="summary_no_tags">No tags</string>
+    <string name="old_app_title">The previous version is still installed</string>
+    <string name="old_app_body">From 0.1.9 the app has a new package name, so the old app (TubeGet / Acortube up to 0.1.8) was installed separately. Remove it so there is only one Acortube. Your downloaded files are kept.</string>
+    <string name="old_app_remove">Remove the old app</string>
     <string name="audio_quality">Bitrate</string>
     <string name="audio_quality_best">Best (VBR)</string>
     <string name="audio_quality_lossless">FLAC is lossless, so there is no bitrate to choose.</string>

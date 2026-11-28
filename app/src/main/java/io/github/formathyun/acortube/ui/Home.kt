@@ -1,10 +1,10 @@
-package io.github.formathyun.tubeget.ui
+package io.github.formathyun.acortube.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.Share
-import io.github.formathyun.tubeget.FileActions
+import io.github.formathyun.acortube.FileActions
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -70,22 +70,22 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.formathyun.tubeget.AUDIO_FORMATS
-import io.github.formathyun.tubeget.AUDIO_QUALITIES
-import io.github.formathyun.tubeget.LOSSY_AUDIO
-import io.github.formathyun.tubeget.DownloadItem
-import io.github.formathyun.tubeget.Downloads
-import io.github.formathyun.tubeget.Engine
-import io.github.formathyun.tubeget.LinkState
-import io.github.formathyun.tubeget.MainViewModel
-import io.github.formathyun.tubeget.MediaInfo
-import io.github.formathyun.tubeget.R
-import io.github.formathyun.tubeget.Settings
-import io.github.formathyun.tubeget.Status
-import io.github.formathyun.tubeget.VIDEO_CONTAINERS
-import io.github.formathyun.tubeget.formatBytes
-import io.github.formathyun.tubeget.formatDuration
-import io.github.formathyun.tubeget.heightLabel
+import io.github.formathyun.acortube.AUDIO_FORMATS
+import io.github.formathyun.acortube.AUDIO_QUALITIES
+import io.github.formathyun.acortube.LOSSY_AUDIO
+import io.github.formathyun.acortube.DownloadItem
+import io.github.formathyun.acortube.Downloads
+import io.github.formathyun.acortube.Engine
+import io.github.formathyun.acortube.LinkState
+import io.github.formathyun.acortube.MainViewModel
+import io.github.formathyun.acortube.MediaInfo
+import io.github.formathyun.acortube.R
+import io.github.formathyun.acortube.Settings
+import io.github.formathyun.acortube.Status
+import io.github.formathyun.acortube.VIDEO_CONTAINERS
+import io.github.formathyun.acortube.formatBytes
+import io.github.formathyun.acortube.formatDuration
+import io.github.formathyun.acortube.heightLabel
 
 @Composable
 fun HomeScreen(vm: MainViewModel, padding: PaddingValues) {
@@ -97,6 +97,14 @@ fun HomeScreen(vm: MainViewModel, padding: PaddingValues) {
     val queue = items.filter { it.status != Status.DONE || (it.finishedAt ?: 0L) > recent }
     var detail by remember { mutableStateOf<DownloadItem?>(null) }
 
+    // 예전 패키지의 앱(TubeGet / Acortube 0.1.8 까지)이 남아 있으면 지우라고 안내 (화면으로 돌아올 때마다 다시 확인)
+    val ctx = LocalContext.current
+    var oldApp by remember { mutableStateOf(false) }
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        oldApp = io.github.formathyun.acortube.OldApp.isInstalled(ctx)
+        onPauseOrDispose { }
+    }
+
     LazyColumn(
         contentPadding = PaddingValues(
             start = 16.dp, end = 16.dp,
@@ -106,6 +114,10 @@ fun HomeScreen(vm: MainViewModel, padding: PaddingValues) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item { LinkInput(vm) }
+
+        if (oldApp) {
+            item { OldAppNotice { io.github.formathyun.acortube.OldApp.uninstall(ctx) } }
+        }
 
         if (engine is Engine.State.Starting) {
             item { EngineNotice(stringResource(R.string.engine_starting), busy = true) }
@@ -561,5 +573,20 @@ private fun InstantRow() {
             onCheckedChange = { v -> Settings.update { it.copy(instant = v) } },
             colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = TG.Accent),
         )
+    }
+}
+
+/** 예전 패키지 앱이 남아 있을 때: 지우기 버튼이 있는 안내 카드 */
+@Composable
+private fun OldAppNotice(onUninstall: () -> Unit) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = TG.Surface),
+        border = BorderStroke(1.dp, TG.Warning),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.old_app_title), fontWeight = FontWeight.SemiBold, color = TG.Warning)
+            Text(stringResource(R.string.old_app_body), fontSize = 14.sp)
+            Button(onClick = onUninstall) { Text(stringResource(R.string.old_app_remove)) }
+        }
     }
 }

@@ -1,4 +1,4 @@
-package io.github.formathyun.tubeget.ui
+package io.github.formathyun.acortube.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,11 +42,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.formathyun.tubeget.DownloadItem
-import io.github.formathyun.tubeget.Downloads
-import io.github.formathyun.tubeget.FileActions
-import io.github.formathyun.tubeget.R
-import io.github.formathyun.tubeget.Status
+import io.github.formathyun.acortube.DownloadItem
+import io.github.formathyun.acortube.Downloads
+import io.github.formathyun.acortube.FileActions
+import io.github.formathyun.acortube.R
+import io.github.formathyun.acortube.Status
 import java.io.File
 import java.text.DateFormat
 import java.util.Date
@@ -87,7 +87,7 @@ fun HistoryScreen(padding: PaddingValues) {
         items(done, key = { it.id }) { HistoryRow(it) }
         item {
             Text(
-                stringResource(R.string.saved_in, io.github.formathyun.tubeget.Settings.prefs.value.outDir),
+                stringResource(R.string.saved_in, io.github.formathyun.acortube.Settings.prefs.value.outDir),
                 color = TG.Placeholder, fontSize = 12.sp,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 textAlign = TextAlign.Center,

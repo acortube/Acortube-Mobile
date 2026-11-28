@@ -1,4 +1,4 @@
-package io.github.formathyun.tubeget.ui
+package io.github.formathyun.acortube.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography

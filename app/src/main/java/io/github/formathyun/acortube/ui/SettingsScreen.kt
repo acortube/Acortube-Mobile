@@ -1,4 +1,4 @@
-package io.github.formathyun.tubeget.ui
+package io.github.formathyun.acortube.ui
 
 import android.content.Intent
 import android.net.Uri
@@ -43,10 +43,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.os.LocaleListCompat
-import io.github.formathyun.tubeget.BuildConfig
-import io.github.formathyun.tubeget.Engine
-import io.github.formathyun.tubeget.R
-import io.github.formathyun.tubeget.Settings
+import io.github.formathyun.acortube.BuildConfig
+import io.github.formathyun.acortube.Engine
+import io.github.formathyun.acortube.R
+import io.github.formathyun.acortube.Settings
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

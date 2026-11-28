@@ -1,4 +1,4 @@
-package io.github.formathyun.tubeget.ui
+package io.github.formathyun.acortube.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -51,14 +51,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.formathyun.tubeget.LinkState
-import io.github.formathyun.tubeget.MainViewModel
-import io.github.formathyun.tubeget.MediaInfo
-import io.github.formathyun.tubeget.OUT_DIR_CHOICES
-import io.github.formathyun.tubeget.Prefs
-import io.github.formathyun.tubeget.R
-import io.github.formathyun.tubeget.Settings
-import io.github.formathyun.tubeget.Tags
+import io.github.formathyun.acortube.LinkState
+import io.github.formathyun.acortube.MainViewModel
+import io.github.formathyun.acortube.MediaInfo
+import io.github.formathyun.acortube.OUT_DIR_CHOICES
+import io.github.formathyun.acortube.Prefs
+import io.github.formathyun.acortube.R
+import io.github.formathyun.acortube.Settings
+import io.github.formathyun.acortube.Tags
 import java.util.Locale
 
 private val COMMON_LANGS = listOf("ko", "en", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "ru", "pt", "vi", "th", "id")
@@ -209,7 +209,7 @@ private fun SaveDirSheet(prefs: Prefs, onDismiss: () -> Unit) {
             value = custom,
             onValueChange = { t ->
                 custom = t
-                val name = io.github.formathyun.tubeget.sanitizeName(t).takeIf { t.isNotBlank() }
+                val name = io.github.formathyun.acortube.sanitizeName(t).takeIf { t.isNotBlank() }
                 if (name != null) Settings.update { it.copy(outDir = "Download/$name") }
             },
             prefix = { Text("Download/") },

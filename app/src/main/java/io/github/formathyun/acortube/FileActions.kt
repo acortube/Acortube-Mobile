@@ -1,4 +1,4 @@
-package io.github.formathyun.tubeget
+package io.github.formathyun.acortube
 
 import android.content.ActivityNotFoundException
 import android.content.Context

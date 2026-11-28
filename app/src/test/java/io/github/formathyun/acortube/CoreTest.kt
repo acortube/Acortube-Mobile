@@ -1,4 +1,4 @@
-package io.github.formathyun.tubeget
+package io.github.formathyun.acortube
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
