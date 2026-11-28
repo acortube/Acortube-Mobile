@@ -98,7 +98,7 @@ object Settings {
         get() = sp.getLong("lastUpdateCheck", 0L)
         set(v) = sp.edit().putLong("lastUpdateCheck", v).apply()
 
-    /** 저장 위치: 휴대폰 저장소 기준 상대 경로 → 실제 폴더 (예: Download/TubeGet) */
+    /** 저장 위치: 휴대폰 저장소 기준 상대 경로 → 실제 폴더 (예: Download/Acortube) */
     @Suppress("DEPRECATION")
     fun dirFor(rel: String): File =
         File(Environment.getExternalStorageDirectory(), rel.trim('/').ifBlank { DEFAULT_OUT_DIR })

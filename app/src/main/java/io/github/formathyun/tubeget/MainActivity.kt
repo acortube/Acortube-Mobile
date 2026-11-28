@@ -47,7 +47,7 @@ import io.github.formathyun.tubeget.ui.HistoryScreen
 import io.github.formathyun.tubeget.ui.HomeScreen
 import io.github.formathyun.tubeget.ui.SettingsScreen
 import io.github.formathyun.tubeget.ui.TG
-import io.github.formathyun.tubeget.ui.TubeGetTheme
+import io.github.formathyun.tubeget.ui.AcortubeTheme
 
 class MainActivity : AppCompatActivity() {
     private val vm: MainViewModel by viewModels()
@@ -63,7 +63,7 @@ class MainActivity : AppCompatActivity() {
         Downloads.resume()
 
         setContent {
-            TubeGetTheme {
+            AcortubeTheme {
                 var tab by rememberSaveable { mutableIntStateOf(0) }
                 var showSettings by rememberSaveable { mutableStateOf(false) }
                 val snackbar = remember { SnackbarHostState() }
@@ -149,7 +149,7 @@ class MainActivity : AppCompatActivity() {
         handleIntent(intent)
     }
 
-    /** 유튜브 앱 등에서 [공유 → TubeGet] 으로 들어온 링크 */
+    /** 유튜브 앱 등에서 [공유 → Acortube] 으로 들어온 링크 */
     private fun handleIntent(intent: Intent?) {
         if (intent?.action == Intent.ACTION_SEND) {
             val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: intent.getStringExtra(Intent.EXTRA_SUBJECT)

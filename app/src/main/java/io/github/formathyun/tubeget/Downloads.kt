@@ -68,7 +68,7 @@ data class DownloadItem(
 
 /** 다운로드 목록과 동시 실행 관리. 화면과 알림 서비스가 items 를 함께 본다. */
 object Downloads {
-    private const val TAG = "TubeGet"
+    private const val TAG = "Acortube"
     private const val MAX_KEEP = 300
 
     private val _items = MutableStateFlow<List<DownloadItem>>(emptyList())

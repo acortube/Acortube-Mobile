@@ -12,10 +12,10 @@ val LOSSY_AUDIO = setOf("mp3", "m4a", "opus")
 private val THUMB_AUDIO = setOf("mp3", "m4a", "opus", "flac")
 private val THUMB_VIDEO = setOf("mp4", "mkv")
 
-const val DEFAULT_OUT_DIR = "Download/TubeGet"
+const val DEFAULT_OUT_DIR = "Download/Acortube"
 
 /** 고를 수 있는 저장 위치 (Android 11 이상에서 앱이 바로 쓸 수 있는 공용 폴더) */
-val OUT_DIR_CHOICES = listOf("Download/TubeGet", "Download", "Documents/TubeGet")
+val OUT_DIR_CHOICES = listOf("Download/Acortube", "Download", "Documents/Acortube")
 
 /** 다운로드 한 건의 옵션. PC 판 tubegetapp/core/options.py 와 같은 규칙으로 yt-dlp 인자를 만든다. */
 data class DownloadOptions(
@@ -33,7 +33,7 @@ data class DownloadOptions(
     val embedMetadata: Boolean = true,   // 태그 넣기 (끄면 태그 없는 깨끗한 파일)
     val tagValues: Map<String, String>? = null, // 직접 정한 태그 값
     val tagSmart: Boolean = false,       // 재생목록: 영상마다 '아티스트 - 곡명' 자동 정리
-    val outDir: String = DEFAULT_OUT_DIR, // 저장소 기준 상대 경로 (예: Download/TubeGet)
+    val outDir: String = DEFAULT_OUT_DIR, // 저장소 기준 상대 경로 (예: Download/Acortube)
     val playlistTitle: String = "",      // 재생목록이면 그 이름의 폴더에 저장
     val index: Int? = null,              // 재생목록 번호 (파일명 앞)
 ) {
@@ -83,7 +83,7 @@ data class DownloadOptions(
 /** 파일·폴더 이름에 쓸 수 없는 글자를 바꾼다. */
 fun sanitizeName(name: String): String {
     val cleaned = name.replace(Regex("""[\\/:*?"<>|\u0000-\u001f]"""), "_").trim().trimEnd('.')
-    return cleaned.take(120).ifBlank { "TubeGet" }
+    return cleaned.take(120).ifBlank { "Acortube" }
 }
 
 object Args {

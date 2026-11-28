@@ -15,14 +15,14 @@
         tools:ignore="ScopedStorage" />
 
     <application
-        android:name=".TubeGetApp"
+        android:name=".AcortubeApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
         android:requestLegacyExternalStorage="true"
         android:supportsRtl="true"
-        android:theme="@style/Theme.TubeGet"
+        android:theme="@style/Theme.Acortube"
         tools:targetApi="33">
 
         <activity
@@ -34,7 +34,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- 유튜브 앱 등에서 [공유 → TubeGet] -->
+            <!-- 유튜브 앱 등에서 [공유 → Acortube] -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

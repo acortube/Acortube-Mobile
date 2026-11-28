@@ -52,6 +52,6 @@ private val Colors = darkColorScheme(
 )
 
 @Composable
-fun TubeGetTheme(content: @Composable () -> Unit) {
+fun AcortubeTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = Colors, typography = Typography(), content = content)
 }

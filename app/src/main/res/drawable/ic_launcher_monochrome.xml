@@ -1,0 +1,15 @@
+<!-- 테마 아이콘(Android 13+)용: 한 가지 색으로 칠해지므로 무늬 없이 모양과 화살표 구멍만 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group
+        android:scaleX="0.25" android:scaleY="0.25"
+        android:translateX="22" android:translateY="21.5">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="11" android:strokeLineCap="round"
+            android:pathData="M128,64 C128,50 134,40 146,34" />
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M54,110 C54,78 86,60 128,60 C170,60 202,78 202,110 C202,116 198,119 192,118 C150,112 106,112 64,118 C58,119 54,116 54,110 Z" />
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M66,126 C106,119 150,119 190,126 C198,172 172,212 132,226 Q128,228 124,226 C84,212 58,172 66,126 Z M116,138 H140 V164 H158 L128,196 L98,164 H116 Z" />
+    </group>
+</vector>

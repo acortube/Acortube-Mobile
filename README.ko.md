@@ -1,20 +1,20 @@
-# TubeGet Mobile
+# Acortube Mobile
 
 [English](README.md) | **한국어**
 
 **yt-dlp 기반 안드로이드 유튜브 다운로더 (휴대폰 화면 전용)**
 
-유튜브 앱에서 영상을 TubeGet으로 공유하고 화질과 포맷을 고르면 휴대폰에서 바로 받아요. PC가 필요 없어요.
-[TubeGet](https://github.com/FORMAT-Hyun/TubeGet) (Windows)의 안드로이드 버전이에요.
+유튜브 앱에서 영상을 Acortube으로 공유하고 화질과 포맷을 고르면 휴대폰에서 바로 받아요. PC가 필요 없어요.
+[Acortube](https://github.com/FORMAT-Hyun/Acortube) (Windows)의 안드로이드 버전이에요.
 
 ## 설치하기
 
-**[Releases](https://github.com/FORMAT-Hyun/TubeGet-Mobile/releases/latest)에서 최신 APK를 받으세요.** 안드로이드 7.0 이상이에요.
+**[Releases](https://github.com/FORMAT-Hyun/Acortube-Mobile/releases/latest)에서 최신 APK를 받으세요.** 안드로이드 7.0 이상이에요.
 
 | 파일 | 어디에 |
 |---|---|
-| `TubeGet-<버전>-Android-arm64.apk` | **거의 모든 휴대폰** (64비트) |
-| `TubeGet-<버전>-Android-armv7.apk` | 아주 오래된 32비트 휴대폰 전용 |
+| `Acortube-<버전>-Android-arm64.apk` | **거의 모든 휴대폰** (64비트) |
+| `Acortube-<버전>-Android-armv7.apk` | 아주 오래된 32비트 휴대폰 전용 |
 
 1. 휴대폰에서 APK를 받아 열어요.
 2. '출처를 알 수 없는 앱 설치'를 물으면 브라우저나 파일 앱에 허용해 주세요.
@@ -22,12 +22,12 @@
 
 ## 사용법
 
-1. 유튜브 앱에서 **공유 → TubeGet**을 누르거나, 링크를 복사한 뒤 빨간 **[링크 붙여넣기]**를 눌러요.
+1. 유튜브 앱에서 **공유 → Acortube**을 누르거나, 링크를 복사한 뒤 빨간 **[링크 붙여넣기]**를 눌러요.
 2. 영상 카드에서 골라요:
    - **영상 / 오디오**
    - **화질** (오디오는 **음질**), 예상 크기와 함께
    - **포맷**: MP4, MKV, WebM / MP3, M4A, Opus, FLAC
-   - **저장 위치**: `Download/TubeGet`(기본), `Download`, `Documents/TubeGet`, Download 안의 다른 폴더
+   - **저장 위치**: `Download/Acortube`(기본), `Download`, `Documents/Acortube`, Download 안의 다른 폴더
    - **자막/더빙**: 그 영상에 있는 자막(영상에 넣기 또는 `.srt`)과 다른 언어 음성 트랙
    - **태그**: 제목, 아티스트, 앨범, 연도, 표지. 제목("아티스트 - 곡명")에서 자동으로 채우고, 끄면 깨끗한 파일
 3. **[다운로드]**를 눌러요. **바로 받기**를 켜 두면 링크를 불러오자마자 시작해요.
@@ -86,6 +86,6 @@ app/src/test/            단위 테스트 (./gradlew test)
 
 ## 라이선스
 
-TubeGet Mobile 코드는 [MIT 라이선스](LICENSE)예요.
+Acortube Mobile 코드는 [MIT 라이선스](LICENSE)예요.
 APK에는 GPL-3.0인 [youtubedl-android](https://github.com/yausername/youtubedl-android)가 들어 있어서, 배포되는 APK 전체는 GPL-3.0 조건을 따라요. 자세한 내용은 [NOTICE.md](NOTICE.md)에 있어요.
 저장할 권리가 있는 콘텐츠만 받아 주세요.

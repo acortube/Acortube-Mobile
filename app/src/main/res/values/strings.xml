@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">TubeGet</string>
+    <string name="app_name" translatable="false">Acortube</string>
 
     <string name="tab_home">Download</string>
     <string name="tab_history">History</string>
@@ -20,7 +20,7 @@
     <string name="no_link_found">No link found. Copy a YouTube link first.</string>
 
     <string name="empty_title">Download YouTube videos and audio</string>
-    <string name="empty_body">In the YouTube app, tap Share → TubeGet, or copy a link and tap [Paste link].</string>
+    <string name="empty_body">In the YouTube app, tap Share → Acortube, or copy a link and tap [Paste link].</string>
 
     <string name="engine_starting">Getting the downloader ready… (the first launch takes a few seconds)</string>
     <string name="engine_failed">The downloader couldn\'t start. Reinstall the app and try again.</string>
@@ -82,8 +82,8 @@
     <string name="update_failed">Couldn\'t update. Check your internet connection.</string>
     <string name="update_hint">If downloads suddenly stop working, YouTube has often changed. Updating yt-dlp usually fixes it.</string>
     <string name="about">About</string>
-    <string name="app_version">TubeGet %s (Beta)</string>
-    <string name="licenses">TubeGet is open source under the MIT License. The APK as a whole follows the GPL-3.0 because it includes youtubedl-android. Uses yt-dlp (Unlicense), FFmpeg (LGPL/GPL), Python (PSF) and youtubedl-android (GPL-3.0). Download only content you have the right to save.</string>
+    <string name="app_version">Acortube %s (Beta)</string>
+    <string name="licenses">Acortube is open source under the MIT License. The APK as a whole follows the GPL-3.0 because it includes youtubedl-android. Uses yt-dlp (Unlicense), FFmpeg (LGPL/GPL), Python (PSF) and youtubedl-android (GPL-3.0). Download only content you have the right to save.</string>
 
     <string name="ch_progress">Download progress</string>
     <string name="ch_done">Finished downloads</string>
@@ -107,7 +107,7 @@
     <string name="err_unsupported">This link isn\'t supported. Check the link.</string>
     <string name="err_network">Check your internet connection. If it\'s fine, try again in a moment.</string>
     <string name="err_space">Not enough storage space.</string>
-    <string name="err_permission">Couldn\'t write to the Download folder. Allow storage access for TubeGet and try again.</string>
+    <string name="err_permission">Couldn\'t write to the Download folder. Allow storage access for Acortube and try again.</string>
     <string name="err_name_long">The file name is too long.</string>
     <string name="err_generic">Download failed: %s</string>
     <string name="err_unknown">Failed for an unknown reason. Update yt-dlp in Settings and try again.</string>

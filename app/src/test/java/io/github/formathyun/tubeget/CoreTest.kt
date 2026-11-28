@@ -53,8 +53,8 @@ class CoreTest {
         assertEquals(1250f / 1500f, p.fraction!!, 0.001f)
         p.feed("TGS|postprocess")
         assertTrue(p.postprocessing)
-        p.feed("TGF|/storage/emulated/0/Download/TubeGet/a.mp4")
-        assertEquals("/storage/emulated/0/Download/TubeGet/a.mp4", p.finalPath)
+        p.feed("TGF|/storage/emulated/0/Download/Acortube/a.mp4")
+        assertEquals("/storage/emulated/0/Download/Acortube/a.mp4", p.finalPath)
     }
 
     @Test
@@ -171,13 +171,13 @@ class CoreTest {
 
     @Test
     fun optionsRoundTripJson() {
-        val o = DownloadOptions(dubLang = "en", tagValues = mapOf("title" to "A"), outDir = "Documents/TubeGet", subMode = "both")
+        val o = DownloadOptions(dubLang = "en", tagValues = mapOf("title" to "A"), outDir = "Documents/Acortube", subMode = "both")
         assertEquals(o, DownloadOptions.fromJson(o.toJson()))
     }
 
     @Test
     fun sanitizesNames() {
         assertEquals("a_b_c", sanitizeName("a/b:c"))
-        assertEquals("TubeGet", sanitizeName("..."))
+        assertEquals("Acortube", sanitizeName("..."))
     }
 }

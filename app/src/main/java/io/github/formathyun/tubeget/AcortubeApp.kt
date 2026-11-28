@@ -2,7 +2,7 @@ package io.github.formathyun.tubeget
 
 import android.app.Application
 
-class TubeGetApp : Application() {
+class AcortubeApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Settings.init(this)

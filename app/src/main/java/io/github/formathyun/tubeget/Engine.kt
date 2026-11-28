@@ -17,7 +17,7 @@ import java.io.File
 
 /** yt-dlp(파이썬)·ffmpeg 준비, 업데이트, 정보 조회. */
 object Engine {
-    private const val TAG = "TubeGet"
+    private const val TAG = "Acortube"
     private const val DAY_MS = 24L * 60 * 60 * 1000
 
     sealed interface State {

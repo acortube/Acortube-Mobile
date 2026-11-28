@@ -1,10 +1,21 @@
+<!-- Acortube 아이콘: 도토리 + 다운로드 화살표 (PC 판 assets/icon.svg 와 같은 모양, 256 → 108 축소) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- 아래 화살표 -->
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M47,30h14v19h10l-17,19 -17,-19h10z" />
-    <!-- 밑줄 -->
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M38,73h32a3,3 0,0 1,0 6h-32a3,3 0,0 1,0 -6z" />
+    <group
+        android:scaleX="0.25" android:scaleY="0.25"
+        android:translateX="22" android:translateY="21.5">
+        <!-- 꼭지 -->
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="11" android:strokeLineCap="round"
+            android:pathData="M128,64 C128,50 134,40 146,34" />
+        <!-- 깍정이(모자) -->
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M54,110 C54,78 86,60 128,60 C170,60 202,78 202,110 C202,116 198,119 192,118 C150,112 106,112 64,118 C58,119 54,116 54,110 Z" />
+        <!-- 깍정이 무늬 -->
+        <path android:strokeColor="#8CF04A45" android:strokeWidth="5" android:strokeLineCap="round"
+            android:pathData="M84,102 L100,80 M110,104 L124,74 M138,104 L150,74 M164,104 L176,82" />
+        <!-- 도토리 몸통 + 다운로드 화살표(구멍) -->
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M66,126 C106,119 150,119 190,126 C198,172 172,212 132,226 Q128,228 124,226 C84,212 58,172 66,126 Z M116,138 H140 V164 H158 L128,196 L98,164 H116 Z" />
+    </group>
 </vector>

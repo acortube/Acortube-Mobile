@@ -1,20 +1,20 @@
-# TubeGet Mobile
+# Acortube Mobile
 
 **English** | [한국어](README.ko.md)
 
 **A phone-friendly YouTube downloader for Android, powered by yt-dlp**
 
-Share a video from the YouTube app to TubeGet, pick the quality and format, and it downloads on the phone itself. No PC needed.
-This is the Android version of [TubeGet](https://github.com/FORMAT-Hyun/TubeGet) (Windows).
+Share a video from the YouTube app to Acortube, pick the quality and format, and it downloads on the phone itself. No PC needed.
+This is the Android version of [Acortube](https://github.com/FORMAT-Hyun/Acortube) (Windows).
 
 ## Installing
 
-**Download the latest APK from [Releases](https://github.com/FORMAT-Hyun/TubeGet-Mobile/releases/latest).** Android 7.0 or later.
+**Download the latest APK from [Releases](https://github.com/FORMAT-Hyun/Acortube-Mobile/releases/latest).** Android 7.0 or later.
 
 | File | For |
 |---|---|
-| `TubeGet-<version>-Android-arm64.apk` | **Almost every phone** (64-bit) |
-| `TubeGet-<version>-Android-armv7.apk` | Only very old 32-bit phones |
+| `Acortube-<version>-Android-arm64.apk` | **Almost every phone** (64-bit) |
+| `Acortube-<version>-Android-armv7.apk` | Only very old 32-bit phones |
 
 1. Download the APK on your phone and open it.
 2. Allow "Install unknown apps" for your browser or file manager when asked.
@@ -22,12 +22,12 @@ This is the Android version of [TubeGet](https://github.com/FORMAT-Hyun/TubeGet)
 
 ## Usage
 
-1. In the YouTube app, tap **Share → TubeGet**, or copy a link and tap the red **[Paste link]** button.
+1. In the YouTube app, tap **Share → Acortube**, or copy a link and tap the red **[Paste link]** button.
 2. On the video card, choose:
    - **Video / Audio**
    - **Quality** (or **bitrate** for audio), with estimated sizes
    - **Format**: MP4, MKV, WebM / MP3, M4A, Opus, FLAC
-   - **Save to**: `Download/TubeGet` (default), `Download`, `Documents/TubeGet` or another folder in Download
+   - **Save to**: `Download/Acortube` (default), `Download`, `Documents/Acortube` or another folder in Download
    - **Subs/Dub**: the video's own subtitles (embed or `.srt`) and other-language audio tracks
    - **Tags**: title, artist, album, year and cover, pre-filled from the title ("Artist - Song"), or off for a clean file
 3. Tap **[Download]**. With **Instant download** on, it starts as soon as the link is loaded.
@@ -86,6 +86,6 @@ app/src/test/            Unit tests (./gradlew test)
 
 ## License
 
-TubeGet Mobile's code is released under the [MIT License](LICENSE).
+Acortube Mobile's code is released under the [MIT License](LICENSE).
 The APK includes [youtubedl-android](https://github.com/yausername/youtubedl-android) (GPL-3.0), so the distributed APK as a whole is subject to the GPL-3.0. See [NOTICE.md](NOTICE.md).
 Only download content you have the right to save.

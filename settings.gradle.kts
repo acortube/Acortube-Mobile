@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TubeGet"
+rootProject.name = "Acortube"
 include(":app")
