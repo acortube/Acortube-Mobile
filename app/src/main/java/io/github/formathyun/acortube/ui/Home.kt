@@ -414,6 +414,9 @@ private fun MediaCard(link: LinkState.Loaded, vm: MainViewModel) {
             // 저장 위치 / 자막·더빙 / 태그 (PC 판 툴바와 같은 항목)
             CardOptionRows(info, link, vm)
 
+            // 채널·재생목록이면 구독 (새 영상 자동 받기)
+            if (info.isPlaylist) SubscribeButton(info.url, info.title, vm)
+
             if (!info.isPlaylist) {
                 Button(
                     onClick = vm::download,
@@ -427,6 +430,37 @@ private fun MediaCard(link: LinkState.Loaded, vm: MainViewModel) {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SubscribeButton(url: String, title: String, vm: MainViewModel) {
+    val (kind, subUrl) = remember(url) { io.github.formathyun.acortube.SubCore.classify(url) }
+    if (kind == null) return
+    val ctx = LocalContext.current
+    val subs by io.github.formathyun.acortube.Subscriptions.items.collectAsState()
+    val already = subs.any { it.url == subUrl }
+    var ask by remember { mutableStateOf(false) }
+    OutlinedButton(
+        onClick = { ask = true },
+        enabled = !already,
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+    ) {
+        Icon(painterResource(R.drawable.ic_subscriptions), null, Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(if (already) R.string.subscribed_already_button else R.string.subscribe_button))
+    }
+    if (ask) {
+        SubscribeDialog(
+            kind = kind, title = io.github.formathyun.acortube.SubCore.cleanTitle(title), url = subUrl,
+            onDismiss = { ask = false },
+            onConfirm = { initial, shorts, live ->
+                ask = false
+                val added = io.github.formathyun.acortube.Subscriptions.subscribe(subUrl, kind, title, initial, shorts, live)
+                vm.post(ctx.getString(if (added != null) R.string.subs_added else R.string.subs_already))
+            },
+        )
     }
 }
 

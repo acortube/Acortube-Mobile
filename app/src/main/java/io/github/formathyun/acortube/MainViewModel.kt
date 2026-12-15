@@ -55,6 +55,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** 화면 아래 짧은 안내 */
+    fun post(message: String) {
+        _messages.tryEmit(message)
+    }
+
     fun setTags(values: Map<String, String>) {
         val s = _link.value as? LinkState.Loaded ?: return
         _link.value = s.copy(tags = values)

@@ -40,13 +40,13 @@ data class PlaylistEntry(
 
 private val HEIGHT_CHOICES = listOf(4320, 2160, 1440, 1080, 720, 480, 360, 240, 144)
 
-private fun JSONObject.str(key: String): String? =
+internal fun JSONObject.str(key: String): String? =
     if (has(key) && !isNull(key)) optString(key).takeIf { it.isNotBlank() && it != "none" } else null
 
-private fun JSONObject.num(key: String): Double? =
+internal fun JSONObject.num(key: String): Double? =
     if (has(key) && !isNull(key)) optDouble(key).takeIf { !it.isNaN() } else null
 
-private fun thumbnailOf(o: JSONObject): String? {
+internal fun thumbnailOf(o: JSONObject): String? {
     o.str("thumbnail")?.let { return it }
     val arr = o.optJSONArray("thumbnails") ?: return null
     var best: String? = null

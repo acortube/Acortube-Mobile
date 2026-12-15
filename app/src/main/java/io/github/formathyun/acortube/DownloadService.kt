@@ -63,6 +63,7 @@ object Notifier {
     const val ID_PROGRESS = 1
     private const val CH_PROGRESS = "progress"
     private const val CH_DONE = "done"
+    private const val CH_SUBS = "subs"
 
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -72,6 +73,9 @@ object Notifier {
         )
         nm.createNotificationChannel(
             NotificationChannel(CH_DONE, context.getString(R.string.ch_done), NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(CH_SUBS, context.getString(R.string.ch_subs), NotificationManager.IMPORTANCE_LOW)
         )
     }
 
@@ -134,5 +138,19 @@ object Notifier {
             .setAutoCancel(true)
             .build()
         runCatching { NotificationManagerCompat.from(context).notify(item.id.hashCode(), n) }
+    }
+
+    /** 구독에서 새 영상을 찾아 다운로드 목록에 넣었을 때 */
+    fun subsFound(context: Context, sub: Subscription, count: Int) {
+        if (!canNotify(context)) return
+        ensureChannels(context)
+        val n = NotificationCompat.Builder(context, CH_SUBS)
+            .setSmallIcon(R.drawable.ic_stat_download)
+            .setContentTitle(context.getString(R.string.notif_subs_found, count))
+            .setContentText(sub.displayTitle())
+            .setContentIntent(openApp(context))
+            .setAutoCancel(true)
+            .build()
+        runCatching { NotificationManagerCompat.from(context).notify(("sub" + sub.id).hashCode(), n) }
     }
 }

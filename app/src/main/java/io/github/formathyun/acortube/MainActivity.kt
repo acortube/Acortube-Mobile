@@ -46,6 +46,7 @@ import androidx.core.content.ContextCompat
 import io.github.formathyun.acortube.ui.HistoryScreen
 import io.github.formathyun.acortube.ui.HomeScreen
 import io.github.formathyun.acortube.ui.SettingsScreen
+import io.github.formathyun.acortube.ui.SubscriptionsScreen
 import io.github.formathyun.acortube.ui.TG
 import io.github.formathyun.acortube.ui.AcortubeTheme
 
@@ -61,6 +62,7 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) handleIntent(intent)
         requestNeededPermissions()
         Downloads.resume()
+        Subscriptions.checkIfDue()
 
         setContent {
             AcortubeTheme {
@@ -127,6 +129,12 @@ class MainActivity : AppCompatActivity() {
                             )
                             NavigationBarItem(
                                 selected = tab == 1, onClick = { tab = 1 },
+                                icon = { Icon(painterResource(R.drawable.ic_subscriptions), null, Modifier.size(24.dp)) },
+                                label = { Text(stringResource(R.string.tab_subs)) },
+                                colors = itemColors,
+                            )
+                            NavigationBarItem(
+                                selected = tab == 2, onClick = { tab = 2 },
                                 icon = { Icon(painterResource(R.drawable.ic_history), null, Modifier.size(24.dp)) },
                                 label = { Text(stringResource(R.string.tab_history)) },
                                 colors = itemColors,
@@ -137,6 +145,7 @@ class MainActivity : AppCompatActivity() {
                     when {
                         showSettings -> SettingsScreen(padding)
                         tab == 0 -> HomeScreen(vm, padding)
+                        tab == 1 -> SubscriptionsScreen(padding, onMessage = vm::post)
                         else -> HistoryScreen(padding)
                     }
                 }

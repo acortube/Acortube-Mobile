@@ -26,8 +26,8 @@ android {
         applicationId = "io.github.formathyun.acortube"
         minSdk = 24
         targetSdk = 35
-        versionCode = 200
-        versionName = "0.2.0"
+        versionCode = 300
+        versionName = "0.3.0"
     }
 
     signingConfigs {
@@ -91,6 +91,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
     implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation("androidx.work:work-runtime-ktx:2.9.1") // 구독 자동 확인
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303") // 단위 테스트에서 진짜 JSON 파서 사용

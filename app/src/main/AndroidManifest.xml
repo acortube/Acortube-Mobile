@@ -8,6 +8,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 구독 자동 백업: 화면이 꺼져 있을 때도 끝까지 받을 수 있게 배터리 최적화 제외를 요청 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <!-- 예전 패키지(TubeGet 시절)의 앱이 남아 있으면 지우기 화면을 열 수 있게 -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 

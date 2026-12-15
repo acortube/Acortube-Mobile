@@ -25,6 +25,9 @@ data class Prefs(
     val maxConcurrent: Int = 2,
     val autoUpdate: Boolean = true,
     val playlistFolder: Boolean = true,
+    val subsAuto: Boolean = true,        // 구독 자동 확인
+    val subsInterval: Int = 3,           // 확인 간격 (시간)
+    val subsWifiOnly: Boolean = true,    // 자동 확인·다운로드는 Wi-Fi 에서만
 ) {
     fun toOptions(): DownloadOptions = DownloadOptions(
         mode = mode,
@@ -42,6 +45,9 @@ data class Prefs(
         outDir = outDir,
     )
 }
+
+/** 구독 확인 간격으로 고를 수 있는 값 (시간) */
+val SUBS_INTERVALS = listOf(1, 3, 6, 12, 24)
 
 object Settings {
     private lateinit var sp: SharedPreferences
@@ -68,6 +74,9 @@ object Settings {
             maxConcurrent = sp.getInt("maxConcurrent", d.maxConcurrent).coerceIn(1, 3),
             autoUpdate = sp.getBoolean("autoUpdate", d.autoUpdate),
             playlistFolder = sp.getBoolean("playlistFolder", d.playlistFolder),
+            subsAuto = sp.getBoolean("subsAuto", d.subsAuto),
+            subsInterval = sp.getInt("subsInterval", d.subsInterval).let { if (it in SUBS_INTERVALS) it else d.subsInterval },
+            subsWifiOnly = sp.getBoolean("subsWifiOnly", d.subsWifiOnly),
         )
     }
 
@@ -91,12 +100,19 @@ object Settings {
             .putInt("maxConcurrent", p.maxConcurrent)
             .putBoolean("autoUpdate", p.autoUpdate)
             .putBoolean("playlistFolder", p.playlistFolder)
+            .putBoolean("subsAuto", p.subsAuto)
+            .putInt("subsInterval", p.subsInterval)
+            .putBoolean("subsWifiOnly", p.subsWifiOnly)
             .apply()
     }
 
     var lastUpdateCheck: Long
         get() = sp.getLong("lastUpdateCheck", 0L)
         set(v) = sp.edit().putLong("lastUpdateCheck", v).apply()
+
+    var lastSubsCheck: Long
+        get() = sp.getLong("lastSubsCheck", 0L)
+        set(v) = sp.edit().putLong("lastSubsCheck", v).apply()
 
     /** 저장 위치: 휴대폰 저장소 기준 상대 경로 → 실제 폴더 (예: Download/Acortube) */
     @Suppress("DEPRECATION")

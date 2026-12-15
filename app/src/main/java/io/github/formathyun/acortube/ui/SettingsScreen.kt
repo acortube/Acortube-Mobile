@@ -47,6 +47,7 @@ import io.github.formathyun.acortube.BuildConfig
 import io.github.formathyun.acortube.Engine
 import io.github.formathyun.acortube.R
 import io.github.formathyun.acortube.Settings
+import io.github.formathyun.acortube.SUBS_INTERVALS
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -110,6 +111,31 @@ fun SettingsScreen(padding: PaddingValues) {
                     stringResource(R.string.playlist_folder), null, prefs.playlistFolder,
                 ) { v -> Settings.update { it.copy(playlistFolder = v) } }
                 Text(stringResource(R.string.card_options_note), color = TG.Muted, fontSize = 13.sp)
+            }
+        }
+
+        item {
+            Group(stringResource(R.string.settings_subs)) {
+                Toggle(
+                    stringResource(R.string.subs_auto), stringResource(R.string.subs_auto_desc), prefs.subsAuto,
+                ) { v -> Settings.update { it.copy(subsAuto = v) } }
+                if (prefs.subsAuto) {
+                    Text(stringResource(R.string.subs_interval), fontSize = 14.sp)
+                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                        SUBS_INTERVALS.forEachIndexed { i, h ->
+                            SegmentedButton(
+                                selected = prefs.subsInterval == h,
+                                onClick = { Settings.update { it.copy(subsInterval = h) } },
+                                shape = SegmentedButtonDefaults.itemShape(i, SUBS_INTERVALS.size),
+                                colors = segColors(),
+                                icon = {},
+                            ) { Text(stringResource(R.string.subs_hours, h), fontSize = 12.sp, maxLines = 1) }
+                        }
+                    }
+                    Toggle(
+                        stringResource(R.string.subs_wifi_only), stringResource(R.string.subs_wifi_only_desc), prefs.subsWifiOnly,
+                    ) { v -> Settings.update { it.copy(subsWifiOnly = v) } }
+                }
             }
         }
 

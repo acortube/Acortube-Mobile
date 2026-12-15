@@ -38,6 +38,18 @@ This is the Android version of [Acortube](https://github.com/acortube/Acortube) 
 - yt-dlp, Python and FFmpeg are included. yt-dlp updates itself once a day (or from Settings).
 - Korean and English, following the system language or chosen in Settings.
 
+### Subscriptions (auto backup)
+
+Subscribe to a YouTube channel or playlist, and new videos are downloaded automatically.
+
+1. On the **Subscriptions** tab, put a channel (`@name`) or playlist link, or load one on the Download tab and tap **[Subscribe]**.
+2. Choose what to get first: only new videos from now on (default), the 5 latest too, or everything already there (channels: the latest 30). Shorts and past live streams can be skipped.
+3. Each subscription downloads with the card settings chosen when subscribing, into its own folder (e.g. `Download/Acortube/NASA`). Change it later from the subscription's menu → **Use current download settings**.
+
+- Checks run in the background even when the app is closed: every 3 hours by default (1–24 in Settings), **on Wi-Fi only** by default. A notification tells you when new videos are found.
+- Videos already seen are never downloaded twice.
+- To keep downloading while the screen is off, tap **[Allow]** on the Subscriptions tab to turn off battery optimization for Acortube. Android may still delay checks a little to save battery.
+
 ### Troubleshooting
 
 | Problem | Solution |
@@ -79,6 +91,8 @@ app/src/main/java/io/github/formathyun/acortube/
   Tags.kt                Tag guessing ("Artist - Song")
   Errors.kt              yt-dlp errors → readable messages
   Settings.kt            Saved choices
+  Subscriptions.kt       Channel / playlist subscriptions (same rules as the PC app)
+  SubsWorker.kt          Background checks (WorkManager)
   ui/                    Jetpack Compose screens
 app/src/main/res/values(-ko)/strings.xml   English / Korean text
 app/src/test/            Unit tests (./gradlew test)
